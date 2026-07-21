@@ -1,0 +1,86 @@
+Раздел ТЗ: Функционал корзины 
+1. Пользователь может добавить в корзину от 1 до 10 единиц одного товара. 
+2. Пользователь может изменить количество каждого товара в корзине не менее, чем до 1-го. Для удаления товара из корзины используется отдельная кнопка. 
+3. В корзине может находиться не более 5 различных товаров. 
+4. Суммарное количество всех товаров в корзине не может превышать 20 штук. 
+5. Товары в корзине могут быть разные. 
+6. При попытке добавить товар, превышающий лимиты, система показывает сообщение: "Лимит корзины превышен". 
+7. Цена на продукт фиксируется на момент добавления в корзину и не меняется. 
+8. На странице корзины отображается список товаров, их количество, цена за единицу и общая стоимость позиции. 
+9. Если пользователь уменьшает количество товара до 0, товар удаляется из корзины. 
+10. В корзине может быть реклама других продуктов. 
+11. Реклама товаров в корзине должна быть каждый будний день по утрам и вечерам. 
+12. Если цена на товар изменилась в каталоге, система должна автоматически обновить ее в корзине у всех пользователей.
+
+Блок 1 – Анализ требований
+Задание 1 (Найдите и перечислите все логические противоречия и недочеты в предоставленном ТЗ. Объясните, в чем заключается проблема для каждого пункта):
+
+1.	Пункт 5 – и так прописан в пункте 3 
+2.	В пункте 2 описано, что пользователь может изменить количество каждого товара в корзине не менее, чем до 1-го, а в пункте 9 подразумевается, 
+что у пользователя должна быть возможность изменить количество товара до 0 (9 пункт противоречит 2).
+3.	Пункт 11 – неточная формулировка по утрам и вечерам с какого по какое время?
+4.	Пункт 13 противоречит пункту 7, в пункте 7 цена фиксируется после добавления товара в корзину, в 13 – должна обновляться в корзине пользователей.
+5.	Пункт 4 противоречит с пунктами 1 и 3 – если у пользователя по пункту 3 в корзине будет лежать 5 товаров разного вида и по пункту 1 например по 10 штук каждого вида, 
+то получается максимальное количество товаров, лежащий в корзине – 50, а не 20 как в пункте 4.
+
+Задание 2 (Предложите конкретные исправления для устранения этих противоречий - напишите свою версию этого фрагмента ТЗ, которая должна быть логически завершенной и непротиворечивой): 
+
+1. Пользователь может добавить в корзину от 1 до 10 единиц одного товара. 
+2. Пользователь может изменить количество каждого товара в корзине не менее, чем до 1-го. Для удаления товара из корзины используется отдельная кнопка. 
+3. В корзине может находиться не более 5 различных товаров. 
+4. Суммарное количество всех товаров в корзине не может превышать 50 штук. 
+5. При попытке добавить товар, превышающий лимиты, система показывает сообщение: "Лимит корзины превышен". 
+6. На странице корзины отображается список товаров, их количество, цена за единицу и общая стоимость позиции, а также общая сумма всех товаров в корзине.
+7. В корзине может быть реклама других продуктов. 
+8. Реклама товаров в корзине должна быть каждый будний день по утрам и вечерам (с 8:00 до 11:00 и с 17:00 до 23:00). 
+9. Если цена на товар изменилась в каталоге, система должна автоматически обновить ее в корзине у всех пользователей.
+
+Задание 3 (Какие уточняющие вопросы вы бы задали продукт-менеджеру или бизнес-заказчику по этому ТЗ?):
+
+1.	Хотели ли бы вы, чтобы у пользователя была возможность выбрать и заказать все товары лежащие в корзине? Если да, то вы бы хотели чтобы такая возможность была доступна в 
+формате фильтра или например галочки с подписью «Выбрать все товары в корзине»?
+2.	Хотели ли бы вы, чтобы у пользователя была возможность поделиться корзиной?
+3.	Хотели ли бы вы уведомлять пользователя о том что товар закончился, например, с помощью красной приписки «Товар закончился» и предложением «Посмотреть похожие»? 
+Хотели ли бы вы, чтобы данные товары автоматически попадали в «Лист ожидания»?
+4.	Реклама в корзине должна быть сильно яркая или больше фоновая?
+5.	Если на определенный товар в данный момент скидка, хотели ли бы вы чтобы в корзине это отображалось фразой с так называемым призывом к покупке, 
+например: «Осталось 3 дня до окончания скидки»?
+6.	Если товар закончился, хотели ли бы вы, чтобы была опция «Заменить товар»?
+7.	А что будет с товаром цена на который изменилась? Не будет ли у пользователя вопросов, может стоит добавить приписку «Цена на товар изменена»?
+
+
+Блок 2  - Проектирование API
+
+Задание 1: проектирование API Описание: Интернет-магазин "Петрушка Зеленая" преуспевает, расширяется и в мобильном приложении решили создать новый экран, 
+который будет отображать магазины партнеров (см. макеты ниже).
+
+Пример запроса: Get/api/v1/ partners /stors
+Пример ответа: 
+{
+  "status": "success",
+  "code": 200,
+  "data": [
+    {
+      "id": 1,
+      "name": "Metro",
+      "delivery_time": "с 14:00 до 21:00",
+      "external_url": "https://metro.ru/delivery"
+    },
+    {
+      "id": 2,
+      "name": "Ашан",
+      "delivery_time": "с 14:00 до 21:00",
+      "external_url": "https://auchan.ru/delivery"
+    },
+    {
+      "id": 3,
+      "name": "ВкусВилл",
+      "delivery_time": "Быстрая доставка от 20 до 60 минут",
+      "external_url": "https://vkusvill.ru/delivery"}]}
+
+Блок 3 - Архитектура
+Задание 1: архитектура (ссылка на drawio):
+
+https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0.drawio&dark=auto#R%3Cmxfile%3E%3Cdiagram%20name%3D%22%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-1%22%20id%3D%22WcxGRvsjXDAg_voVx0Aj%22%3E7Vxbd5s4EP41Pid5sI8k7o%2FYcXbbbdN03bPbPvVgI9u02PKCfEl%2B%2FQoQINmY%2BALGyUkeMBqNhBiNvhnNiLSU3mzzR%2BAspp%2BJi%2F0WAu6mpdy1ELJ0lV0jwlNC0AwzIUwCz01IMCcMvGfMiYBTl56LQ4mREuJTbyETR2Q%2BxyMq0ZwgIGuZbUx8%2BakLZ4J3CIOR4%2B9S%2F%2FVcOk2oJjJy%2Bp%2FYm0zTJ0PdSmpmTsrM3yScOi5ZCySl31J6ASE0uZttetiPZJfKJWl3v6c2G1iA5%2FSQBqt%2F%2FpoNUXdt296MwrXqeR9xG%2FHRYndHDHm%2FnBSSZTDiXBsK55%2BH3x%2B%2B9p5%2FrcZEeX7oP7YVzkefUulF3Q54kQR0SiZk7vj9nNoNyHLu4miIgJVynk%2BELBgRMuIvTOkT1wxnSQkjTenM57V449Hvwv0P4f5uw%2FuNC09pYU6Dp6gJ6CAtLf8QK%2FN2cSltyNXPCSaYlsgU6tnsslWByQyzTljDAPsO9VaynB2un5OML59CdsNn8YgZVeQF4QzTuQC7E1uqElvT%2BMkZspUtid7xvcmc3Y9YhzhghBUOqMfWjs0rZp7rJrOMQ%2B%2BZDyWS5IJ4cxq%2FudZtaXeZbFeOv%2BTPbCHdZ8PsjgkbrTga%2Fb8lSSvaYawWNmOAYLGJ%2B0nr2d0k%2Bn1chlNW32ZlZ8Z0qjsfhouk3k%2F47pNnJOwp2fVW26Szh9JiYjOVFhNBF8VXLb6q8bUfX3vxtSvU3sVXk1PKB83I0rhjmbJJwRtB6Q7UTN6kDTpA4ZjNMVzZr7q878dofgUWMh6HbM1s63Y2hIPUvQxziuAq198cZCK1XU89igcLJ8ayNbNaW1o9DIm%2FpNgORhx0YmpeUlkxpAH5nVkEFOmA5%2Fs94pMgfqSiA8eCBtcNgT6O%2F7IehBp0Z%2BgAlC2FcOHMC%2FVvlPQS6Z4f2aK26wS%2Fb4LJ8IYteiZXkP7cJr9RDdK0pIBUhd8o6u1tod7e9z6z%2Bht77gbEc28FbUuGdKS6TQWDaXJYWufG1dAlBWSilLUvRbJzoLNQl9TjdAm8rEu7U8la2TBd3QwNgIAGZkxhj0yIRnxN7m3h3hDgAp0kdH1X6DCVKu8FyUKHVQi92Fpel9B7qaAzNltoiAQsTnBZ4fyXmQZk1DUN6IqmIavShAnoCiugF%2FOcBjgn6L6l1SV0eJr3XdiZei3eN%2BiYWrkDzgqPOPCYECO3UXbKoeSRdzIH%2FTX75Aid65PvrsVGfHLGaN0L5kcVUBHtrGxd8G6LfdlCh1z0YBNQ4A9k92L3QOhyq3vGc59CCRLGa%2B8wg3pdZ2QYlgQm7RId23KenwqVshJXugxAyk3AruMrKF84dRYR32wziYJBnbFP1qOpE9CO6zCtd0K8x2zsdXkLdmHDoHzXc4dXHusbgW9soJG%2FPKAkiKI8p1gLY9daWLKx0Kwta2HWZi3UCq2F1qS1AB1oWpLFsIwXYjZlJkOwEhWGcZq1GNq5FqPYHWjCYtj7ETh6na4M1JnPlyB%2FTK8IjBXVQPJaPRiL60ffNKL8Fla3oRuHR2NrXdn7Y0aNrWzz3JVtvK%2Fs7ZUNgCqHKNsNxSjLVuNrd6weCPXGTH2oR2K3CgeJo1WLW5WxZJvwuiIfCqgQePUmgVfehBsvbMIzjBURFh6NsFe43VbO3W6nKtEwxOaZK1BF5qgiqFVN9UQn6tIbWv0Q3H3PDZXlhjQ1TRJZe3JD9uNDyBhuPnwZXDgxBC1ZEVVQl4kwK7QQqBELUQj2L0dX49K2d36gDdCaNAHwXBNgXoUFOPbkgbX34AFoWX3BF7%2FfiaMiKc%2FILQ4U7AvkSRcpD5YEWus6SLHvdf7uD76xavvxQ4Q8HwdfHm5fGERN0V0daifawvqtX5Unu64ot3SKVws68O0i3bnnvV7nca93pLss0plbaSx0RUgHq9zBF2daXxHUmW8X6pQzoQ5ex77%2BHeuuG%2BsUTfbqrgrr3kwSWMY6eMaRoQtuatVG8e%2FcpDAs9uNfNf6Jx5FMAd7sFjr0%2FM%2BFPgvY%2FxpJbFdIi%2BUwnozbkmszYD929NuAWds73aT2KH4FBJYhDn4y5Y6DiYOvnxpAdtABCF5TWhCeuEMvybg0l%2FJP4TtL0%2B%2BF8mOQtqrUZVNNGzxmAM61FdcRFxCcwghwiuZCAsAMaLpufA7wJ01OAdYIKwwFtw4fHO4wpl6nYUg9bMFUjRh0ZI7s1HP%2FlniI35StcHIQBNzsbGFMoU1fOFFckN28PXguj%2FwWQNv6GECt70OYKg%2BANRqwTSG%2F8o8B3nBo49xTYfBKToVV6dqLnruRer1igIMjx5HH%2FGV%2Fs5qYAdBllLiIm8mK%2Bb8PSNjz%2F8Gg9P8H%3C%2Fdiagram%3E%3C%2Fmxfile%3E
+
+
